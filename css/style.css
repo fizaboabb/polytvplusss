@@ -2702,3 +2702,18 @@ html, body { background-color:#0a0a0a !important; background-image:none !importa
 .pwa-install-btn[hidden]{display:none!important}
 @media(max-width:700px){.pwa-install-btn{padding:9px 12px;font-size:12px;gap:6px}}
 @media(max-width:380px){.pwa-install-btn{padding:8px 10px}.pwa-install-btn span:not(.install-icon){display:inline}}
+
+
+/* POLY TV+ — player adaptado para telas móveis */
+@media (max-width: 700px){
+  #player{padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom));align-items:center}
+  #player .modal-content{width:100%;max-width:none;max-height:100%;overflow:visible;display:flex;flex-direction:column}
+  #player .modal-title{font-size:16px;margin:0 42px 10px 0}
+  #player .player-toolbar{margin-bottom:8px !important}
+  #player #movieFrame{display:block;width:100%;height:min(58vh,440px);min-height:220px;border-radius:10px;background:#000;flex:0 0 auto}
+  #player .close{top:-4px;right:2px;z-index:5;font-size:34px}
+}
+@media (max-width:700px) and (orientation:landscape){
+  #player .modal-content{max-height:96dvh}
+  #player #movieFrame{height:66dvh;min-height:160px}
+}

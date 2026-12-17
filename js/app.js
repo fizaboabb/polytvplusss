@@ -671,6 +671,17 @@ function prepararSessaoReproducao(item, extra = {}){
     }
 }
 
+function carregarFonteNoPlayer(url){
+    if(!movieFrame || typeof url !== "string" || !url) return;
+    // Mantém a mesma fonte do computador e ajusta permissões/carregamento para navegadores móveis.
+    movieFrame.referrerPolicy = "strict-origin-when-cross-origin";
+    movieFrame.setAttribute("allow", "autoplay; encrypted-media; fullscreen; picture-in-picture");
+    movieFrame.setAttribute("allowfullscreen", "");
+    movieFrame.setAttribute("webkitallowfullscreen", "");
+    movieFrame.loading = "eager";
+    movieFrame.src = url;
+}
+
 function abrirConteudo(item){
     if(!item) return;
     item = normalizarItem(item);
@@ -685,15 +696,15 @@ function abrirConteudo(item){
     if(tipo === "tv" && season && episode){
         salvarUltimaReproducao(item, season, episode);
         modalTitle.textContent = `${titulo} • T${season}E${episode}`;
-        movieFrame.src = `https://myembed.biz/serie/${safeId}/${season}/${episode}`;
+        carregarFonteNoPlayer(`https://myembed.biz/serie/${safeId}/${season}/${episode}`);
         salvarContinuarAssistindo(item,{season,episode,watchedLabel:`Continuar T${season}E${episode}`});
     }else if(tipo === "tv"){
         modalTitle.textContent = titulo;
-        movieFrame.src = `https://myembed.biz/serie/${safeId}`;
+        carregarFonteNoPlayer(`https://myembed.biz/serie/${safeId}`);
         salvarContinuarAssistindo(item,{watchedLabel:"Continuar série"});
     }else{
         modalTitle.textContent = titulo;
-        movieFrame.src = `https://myembed.biz/filme/${safeId}`;
+        carregarFonteNoPlayer(`https://myembed.biz/filme/${safeId}`);
         salvarContinuarAssistindo(item,{watchedLabel:"Continuar filme"});
     }
     registrarHistorico(item);
@@ -708,7 +719,7 @@ function abrirTrailerNoModal(youtubeKey, titulo = "Trailer"){
     if(markButton) markButton.hidden = true;
     if(typeof youtubeKey !== "string" || !/^[A-Za-z0-9_-]{6,20}$/.test(youtubeKey)) return;
     modalTitle.textContent = titulo;
-    movieFrame.src = `https://www.youtube.com/embed/${youtubeKey}?autoplay=1`;
+    carregarFonteNoPlayer(`https://www.youtube.com/embed/${youtubeKey}?autoplay=1`);
     player.classList.add("active");
 }
 
@@ -1054,21 +1065,21 @@ function continuarAssistindoItem(item){
         if(season && episode){
             prepararSessaoReproducao(item, {season, episode});
             salvarUltimaReproducao(item, season, episode);
-            movieFrame.src = `https://myembed.biz/serie/${item.id}/${season}/${episode}`;
+            carregarFonteNoPlayer(`https://myembed.biz/serie/${item.id}/${season}/${episode}`);
             modalTitle.textContent = `${getTitulo(item)} • T${season}E${episode}`;
             player.classList.add("active");
             return;
         }
 
         prepararSessaoReproducao(item);
-        movieFrame.src = `https://myembed.biz/serie/${item.id}`;
+        carregarFonteNoPlayer(`https://myembed.biz/serie/${item.id}`);
         modalTitle.textContent = getTitulo(item);
         player.classList.add("active");
         return;
     }
 
     prepararSessaoReproducao(item);
-    movieFrame.src = `https://myembed.biz/filme/${item.id}`;
+    carregarFonteNoPlayer(`https://myembed.biz/filme/${item.id}`);
     modalTitle.textContent = getTitulo(item);
     player.classList.add("active");
 }
@@ -1527,7 +1538,7 @@ async function carregarTemporadaDaSerie(seriesId, seasonNumber){
     lastBadge.className = "episode-last-played";
     lastBadge.textContent = "▶ Última reprodução";
     card.querySelector(".episode-meta")?.appendChild(lastBadge);
-    movieFrame.src = `https://myembed.biz/serie/${safeSeriesId}/${safeSeason}/${safeEpisode}`;
+    carregarFonteNoPlayer(`https://myembed.biz/serie/${safeSeriesId}/${safeSeason}/${safeEpisode}`);
     modalTitle.textContent = `${currentDetailsItem ? getTitulo(currentDetailsItem) : "Série"} • T${safeSeason}E${safeEpisode}`;
     player.classList.add("active");
 });
@@ -1758,7 +1769,7 @@ async function abrirDetalhes(item, options = {}){
     if(saved && tipo === "tv" && savedSeason && savedEpisode){
         prepararSessaoReproducao(item, {season: savedSeason, episode: savedEpisode});
         salvarUltimaReproducao(item, savedSeason, savedEpisode);
-        movieFrame.src = `https://myembed.biz/serie/${item.id}/${savedSeason}/${savedEpisode}`;
+        carregarFonteNoPlayer(`https://myembed.biz/serie/${item.id}/${savedSeason}/${savedEpisode}`);
         modalTitle.textContent = `${getTitulo(item)} • T${savedSeason}E${savedEpisode}`;
         player.classList.add("active");
         return;
