@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org; connect-src 'self' https://api.themoviedb.org; frame-src https://myembed.biz https://www.youtube.com; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="referrer" content="no-referrer"/>
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()"/>
+<title>Poly TV+</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#101014">
+
+<link href="css/style.css" rel="stylesheet"/></head>
+<body>
+<!-- NAV -->
+<nav>
+<div class="nav-inner">
+<!-- BOTÃO DO MENU MOBILE -->
+<button aria-label="Abrir menu" class="mobile-menu-btn" id="mobileMenuBtn">
+<span></span>
+<span></span>
+<span></span>
+</button>
+<!-- LOGO -->
+<div class="logo" id="logoBtn"><span>POLY T&#x56;</span><strong>+</strong></div>
+<!-- MENU DESKTOP / CATEGORIAS -->
+<div class="desktop-navigation">
+<a class="desktop-nav-link menu-link" data-page="home" href="#">Início</a>
+<div class="desktop-categories-wrap" id="desktopCategoriesWrap">
+<button aria-expanded="false" class="desktop-categories-btn" id="desktopCategoriesBtn" type="button">
+<span>Categorias</span>
+</button>
+<div class="desktop-categories-panel" id="desktopCategoriesPanel">
+<div class="desktop-category-title">EXPLORAR</div>
+<div class="desktop-category-grid">
+<a class="desktop-category-item menu-link" data-category="movies" href="#">Filmes</a>
+<a class="desktop-category-item menu-link" data-category="series" href="#">Séries</a>
+</div>
+<div class="desktop-category-divider"></div>
+<div class="desktop-category-title">GÊNEROS</div>
+<div class="desktop-category-grid">
+<a class="desktop-category-item menu-link" data-category="animations" href="#">Animações</a>
+<a class="desktop-category-item menu-link" data-category="animes" href="#">Animes</a>
+<a class="desktop-category-item menu-link" data-category="romance" href="#">Romances</a>
+<a class="desktop-category-item menu-link" data-category="action" href="#">Ação</a>
+<a class="desktop-category-item menu-link" data-category="dorama" href="#">Doramas</a>
+<a class="desktop-category-item menu-link" data-category="turkish" href="#">Novelas Turcas</a>
+</div>
+</div>
+</div>
+<a class="desktop-nav-link menu-link" data-category="mylist" href="#">Minha Lista</a>
+<a class="desktop-nav-link menu-link" data-page="profile" href="#">Meu Espaço</a>
+</div>
+<!-- PESQUISA -->
+<div class="right-tools">
+<button class="pwa-install-btn" id="installAppBtn" type="button" aria-label="Instalar Poly TV+"><span class="install-icon" aria-hidden="true">↓</span><span>Instalar</span></button>
+<div class="search-box">
+<span class="search-icon">🔎</span>
+<input id="searchInput" maxlength="100" autocomplete="off" placeholder="Buscar títulos..." type="search"/>
+</div>
+</div>
+</div>
+<!-- MENU MOBILE -->
+<div class="mobile-menu" id="mobileMenu">
+<a class="menu-link" data-page="home" href="#">Início</a>
+<div class="mobile-primary-actions">
+<a class="menu-link" data-category="mylist" href="#">Minha Lista</a>
+<a class="menu-link" data-page="profile" href="#">Meu Espaço</a>
+</div>
+<div class="mobile-menu-section-title">EXPLORAR</div>
+<a class="menu-link" data-category="movies" href="#">Filmes</a>
+<a class="menu-link" data-category="series" href="#">Séries</a>
+<div class="mobile-menu-divider"></div>
+<div class="mobile-menu-section-title">GÊNEROS</div>
+<a class="menu-link" data-category="animations" href="#">Animações</a>
+<a class="menu-link" data-category="animes" href="#">Animes</a>
+<a class="menu-link" data-category="romance" href="#">Romances</a>
+<a class="menu-link" data-category="action" href="#">Ação</a>
+<a class="menu-link" data-category="dorama" href="#">Doramas</a>
+<a class="menu-link" data-category="turkish" href="#">Novelas Turcas</a>
+</div>
+</nav>
+<!-- TELA DE BUSCA -->
+<section class="search-page hidden" id="searchPage">
+<div class="page-wrap">
+<div class="search-header">
+<button class="back-btn" id="backHomeBtn">← Voltar</button>
+<div class="search-title-wrap">
+<h2 id="searchPageTitle">Resultados da busca</h2>
+<p id="searchSubtitle">Explore filmes e séries encontrados</p>
+</div>
+</div>
+<div class="advanced-search-filters" id="advancedSearchFilters" aria-label="Filtros da busca">
+<div class="search-filter-field"><label for="searchTypeFilter">Tipo</label><select id="searchTypeFilter"><option value="all">Tudo</option><option value="movie">Filmes</option><option value="tv">Séries</option></select></div>
+<div class="search-filter-field"><label for="searchGenreFilter">Gênero</label><select id="searchGenreFilter"><option value="all">Todos os gêneros</option></select></div>
+<div class="search-filter-field"><label for="searchYearFilter">Ano</label><input id="searchYearFilter" inputmode="numeric" maxlength="4" placeholder="Qualquer ano" type="number" min="1900" max="2100"></div>
+<div class="search-filter-field"><label for="searchSortFilter">Ordenar por</label><select id="searchSortFilter"><option value="relevance">Relevância</option><option value="rating">Melhor avaliação</option><option value="date">Mais recentes</option><option value="title">Nome (A–Z)</option></select></div>
+<button id="searchFiltersReset" class="search-filter-reset" type="button">Limpar filtros</button>
+</div>
+<div id="searchResults"></div>
+</div>
+</section>
+<!-- TELA DE CATEGORIA -->
+<section class="search-page hidden" id="categoryPage">
+<div class="page-wrap">
+<div class="search-header">
+<button class="back-btn" id="backCategoryBtn">← Voltar</button>
+<div class="search-title-wrap">
+<h2 id="categoryPageTitle">Categoria</h2>
+<p id="categorySubtitle">Explore os títulos desta categoria</p>
+</div>
+</div>
+<div id="categoryResults"></div>
+</div>
+</section>
+<!-- TELA DE DETALHES -->
+<section class="details-page hidden" id="detailsPage">
+<div class="details-hero" id="detailsHero">
+<div class="page-wrap details-content">
+<div class="details-topbar">
+<button class="back-btn" id="backFromDetailsBtn">← Voltar</button>
+<span class="small-info" id="detailsBreadcrumb">Detalhes do título</span>
+</div>
+<h1 class="details-title" id="detailsTitle">Carregando...</h1>
+<p class="details-desc" id="detailsDescription">Carregando descrição...</p>
+<div class="details-meta" id="detailsMeta"></div>
+<div class="details-actions">
+<button class="btn btn-primary" id="detailsWatchBtn">▶ Assistir</button>
+<button class="btn btn-secondary" id="detailsTrailerBtn">🎬 Ver Trailer</button>
+<button class="btn btn-secondary" id="detailsListBtn">+ Minha Lista</button>
+<div class="personal-rating" id="personalRating">
+<button class="personal-rating-title" id="personalRatingToggle" type="button">♡ Avaliar</button>
+<div aria-label="Avalie de 1 a 5 estrelas" class="personal-rating-stars" id="personalRatingStars"></div>
+<div class="personal-rating-note" id="personalRatingNote">Você ainda não avaliou este título.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="details-bottom">
+<div class="page-wrap">
+<div class="details-grid">
+<div class="panel" id="detailsLeftPanel">
+<h3 id="detailsLeftTitle">Sinopse</h3>
+<!-- CONTEÚDO DE FILME -->
+<div id="movieDetailsBox">
+<p id="detailsOverviewFull">Carregando...</p>
+</div>
+<!-- CONTEÚDO DE SÉRIE -->
+<div class="hidden" id="seriesEpisodesBox">
+<div class="episodes-topbar">
+<div class="season-select-wrap">
+<label for="seasonSelect">Temporada</label>
+<select id="seasonSelect"></select>
+</div>
+<div class="episodes-progress" id="episodesProgress">
+                                0/0 assistidos
+                            </div>
+</div>
+<div id="episodesList"></div>
+</div>
+</div>
+<div class="panel">
+<h3>Trailer</h3>
+<p class="small-info">Se houver trailer disponível, ele aparecerá abaixo.</p>
+<div class="trailer-box" id="detailsTrailerBox">
+<div class="empty-state" style="padding:20px;height:100%;">
+<p>Carregando trailer...</p>
+</div>
+</div>
+</div>
+</div>
+<div class="details-reco">
+<h3>Você também pode gostar</h3>
+<div class="carousel" id="detailsRecommendations"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- MEU ESPAÇO -->
+<section class="profile-page hidden" id="profilePage">
+<div class="profile-wrap">
+<div class="profile-header">
+<button class="back-btn profile-back" id="backProfileBtn">← Voltar</button>
+<div class="profile-title-block">
+<h1>👤 Meu Espaço</h1>
+<p>Seu histórico, sua lista e suas escolhas no POLY TV+.</p>
+</div>
+</div>
+<div class="profile-hero">
+<div class="profile-main">
+<div class="profile-avatar-wrap">
+<div aria-label="Alterar foto de perfil" class="profile-avatar" id="profileAvatar" role="button" tabindex="0" title="Alterar foto de perfil">EU</div>
+<div aria-hidden="true" class="profile-avatar-camera">📷</div>
+</div>
+<input accept="image/jpeg,image/png,image/webp" hidden="" id="profilePhotoInput" type="file"/>
+<div class="profile-photo-actions">
+<button class="profile-photo-btn" id="profilePhotoBtn" type="button">Alterar foto</button>
+<button class="profile-photo-btn" hidden="" id="removeProfilePhotoBtn" type="button">Remover</button>
+</div>
+<div class="profile-name-display" id="profileNameDisplay">Meu perfil</div>
+<div class="profile-local-note">Tudo fica salvo neste navegador.</div>
+</div>
+<div class="profile-content">
+<h2>Como você quer aparecer?</h2>
+<div class="profile-form">
+<input autocomplete="off" class="profile-input" id="profileNameInput" maxlength="30" placeholder="Digite seu nome" type="text"/>
+<button class="btn btn-primary profile-save" id="saveProfileBtn">Salvar</button>
+</div>
+<div class="profile-stats">
+<div class="profile-stat"><span class="profile-stat-value" id="profileListCount">0</span><span class="profile-stat-label">❤️ Na Minha Lista</span></div>
+<div class="profile-stat"><span class="profile-stat-value" id="profileContinueCount">0</span><span class="profile-stat-label">▶️ Continuando</span></div>
+<div class="profile-stat"><span class="profile-stat-value" id="profileHistoryCount">0</span><span class="profile-stat-label">🕐 Vistos recentemente</span></div>
+<div class="profile-stat"><span class="profile-stat-value" id="profileExploredCount">0</span><span class="profile-stat-label">🎬 Títulos explorados</span></div>
+</div>
+<div class="profile-actions">
+<button class="btn btn-secondary" id="tmdbKeyBtn" type="button">Configurar chave TMDB</button>
+<button class="btn btn-secondary" id="profileListBtn">❤️ Minha Lista</button>
+<button class="btn btn-secondary" id="profileContinueBtn">▶️ Continuar</button>
+</div>
+</div>
+</div>
+<div class="profile-section">
+<div class="profile-section-head">
+<div><h2>🕐 Vistos recentemente</h2><p>Os últimos títulos que você abriu no site.</p></div>
+<button class="profile-link-btn" id="clearHistoryBtn">Limpar</button>
+</div>
+<div class="profile-history" id="profileHistory"></div>
+</div>
+<div class="profile-section">
+<div class="profile-section-head">
+<div><h2>⭐ Minhas avaliações</h2><p>As notas que você deu aos filmes e séries.</p></div>
+</div>
+<div class="profile-ratings" id="profileRatings"></div>
+</div>
+<div class="profile-section">
+<div class="profile-section-head">
+<div><h2>🎲 O que assistir?</h2><p>Deixe o POLY TV+ escolher um título entre os que você já separou.</p></div>
+</div>
+<div class="profile-tools">
+<div class="profile-tool">
+<h3>Escolha por mim</h3>
+<p>Sorteia um filme ou série da sua Minha Lista. Se não houver nada salvo, use a busca para encontrar algo primeiro.</p>
+<button class="btn btn-primary" id="profileRandomBtn">🎲 Escolher por mim</button>
+</div>
+</div>
+<div class="profile-danger">O histórico é local e pode ser apagado a qualquer momento.</div>
+</div>
+</div>
+</section>
+<!-- HOME -->
+<div class="home-content" id="homeContent">
+<section class="hero" id="inicio">
+<div class="page-wrap" style="width:100%;">
+<div class="hero-content">
+<span class="hero-tag">🔥 Em destaque agora</span>
+<h1 id="heroTitle">Carregando...</h1>
+<p id="heroDescription">Carregando descrição...</p>
+<div class="hero-info">
+<span class="badge" id="heroType">...</span>
+<span class="badge" id="heroRating">⭐ --</span>
+</div>
+<div class="buttons">
+<button class="btn btn-primary" id="heroWatchBtn">▶ Assistir</button>
+<button class="btn btn-secondary" id="heroDetailsBtn">ℹ Ver detalhes</button>
+<button class="btn btn-secondary" id="heroListBtn">+ Minha Lista</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="continuarSec">
+<div class="page-wrap">
+<div class="section-header">
+<h2>▶️ Continuar Assistindo</h2>
+<span class="section-sub">Retome de onde você parou</span>
+</div>
+<div class="carousel" id="continuarAssistindo"></div>
+</div>
+</section>
+<section class="section" id="minhaListaSec">
+<div class="page-wrap">
+<div class="section-header">
+<h2>❤️ Minha Lista</h2>
+<span class="section-sub">Os títulos que você salvou</span>
+</div>
+<div class="carousel" id="minhaLista"></div>
+</div>
+</section>
+<section class="section" id="recomendadosSec">
+<div class="page-wrap">
+<div class="section-header">
+<h2>✨ Recomendados para você</h2>
+<span class="section-sub" id="recomendadosSub">Sugestões baseadas no que você assiste e gosta</span>
+</div>
+<div class="carousel" id="recomendados"></div>
+</div>
+</section>
+<section class="section" id="top10Sec">
+<div class="page-wrap">
+<div class="section-header">
+<h2>🏆 Top 10 da Semana</h2>
+<span class="section-sub">Os títulos mais quentes do momento</span>
+</div>
+<div class="carousel" id="top10"></div>
+</div>
+</section>
+<section class="section" id="filmesSec">
+<div class="page-wrap">
+<div class="section-header">
+<h2>🎬 Filmes Populares</h2>
+<span class="section-sub">Os mais assistidos do momento</span>
+</div>
+<div class="carousel" id="filmes"></div>
+</div>
+</section>
+<section class="section" id="seriesSec">
+<div class="page-wrap">
+<div class="section-header">
+<h2>📺 Séries Populares</h2>
+<span class="section-sub">Séries em alta para maratonar</span>
+</div>
+<div class="carousel" id="series"></div>
+</div>
+</section>
+<section class="section" id="animacoesSec">
+<div class="page-wrap">
+<div class="section-header">
+<h2>✨ Animações</h2>
+<span class="section-sub">Para todas as idades</span>
+</div>
+<div class="carousel" id="animacoes"></div>
+</div>
+</section>
+</div>
+<!-- CONFIGURAÇÃO DA CHAVE TMDB -->
+<div class="key-modal" id="tmdbKeyModal" role="dialog" aria-modal="true" aria-labelledby="tmdbKeyTitle" aria-describedby="tmdbKeyDescription" hidden>
+  <div class="key-modal-card">
+    <div class="key-modal-brand"><span>POLY TV<strong>+</strong></span></div>
+    <div class="key-modal-icon" aria-hidden="true">🔑</div>
+    <p class="key-modal-eyebrow">CONFIGURAÇÃO INICIAL</p>
+    <h2 id="tmdbKeyTitle">Sua chave. Sua experiência.</h2>
+    <p class="key-modal-description" id="tmdbKeyDescription">Para carregar filmes e séries, conecte sua chave pessoal da TMDB. É rapidinho!</p>
+    <form id="tmdbKeyForm" autocomplete="off">
+      <label for="tmdbKeyInput">Chave API v3</label>
+      <div class="key-input-wrap">
+        <input id="tmdbKeyInput" name="tmdbKey" type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32" placeholder="Cole sua chave de 32 caracteres" required>
+        <button id="tmdbKeyToggle" type="button" aria-label="Mostrar chave" aria-pressed="false">Mostrar</button>
+      </div>
+      <p class="key-modal-error" id="tmdbKeyError" role="alert" aria-live="polite"></p>
+      <button class="key-modal-submit" type="submit">Conectar ao Poly TV+ <span aria-hidden="true">→</span></button>
+    </form>
+    <a class="key-modal-help" href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer">Abrir página de API da TMDB ↗</a>
+    <details class="key-tutorial">
+      <summary>Não sabe como conseguir a chave? Ver tutorial</summary>
+      <ol>
+        <li><strong>Entre no site da TMDB.</strong> Crie uma conta ou faça login em <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">themoviedb.org</a>.</li>
+        <li><strong>Abra as configurações da conta.</strong> Clique no seu perfil e procure por <em>Configurações</em> (Settings).</li>
+        <li><strong>Entre na seção API.</strong> No menu das configurações, selecione <em>API</em> ou abra diretamente <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer">esta página</a>.</li>
+        <li><strong>Solicite uma chave.</strong> Siga a opção para solicitar/criar uma API key de desenvolvedor e leia/aceite os termos da TMDB. Se aparecer um formulário, preencha os dados solicitados com informações verdadeiras sobre o projeto.</li>
+        <li><strong>Copie a chave certa.</strong> Depois da aprovação, localize <em>API Key (v3 auth)</em> e copie o valor. Não copie o <em>API Read Access Token</em> (v4).</li>
+        <li><strong>Volte ao Poly TV+.</strong> Cole a chave no campo acima e clique em <em>Conectar ao Poly TV+</em>.</li>
+      </ol>
+      <p class="key-tutorial-note">Dica: a TMDB informa que o cadastro da API não é otimizado para celulares. Se tiver dificuldade, faça essa etapa em um computador.</p>
+      <p class="key-tutorial-note">A chave da API é gratuita para usos não comerciais conforme as regras da TMDB. Projetos comerciais podem precisar de uma licença específica.</p>
+    </details>
+    <div class="key-modal-privacy"><span aria-hidden="true">🔒</span><span>Sua chave fica salva apenas neste navegador. O Poly TV+ não recebe nem armazena sua chave em um servidor próprio.</span></div>
+    <button class="key-modal-cancel" id="tmdbKeyCancel" type="button" hidden>Cancelar</button>
+  </div>
+</div>
+
+<!-- MODAL PLAYER / TRAILER -->
+<div class="modal" id="player">
+<div class="modal-content">
+<button class="close" id="closeVideoBtn" type="button" aria-label="Fechar vídeo">×</button>
+<div class="modal-title" id="modalTitle">Assistindo...</div>
+<div class="player-toolbar" id="playerToolbar"><div class="player-toolbar-actions"><button id="playerBackBtn" type="button">← Voltar ao Poly TV+</button></div></div>
+<iframe allow="autoplay; fullscreen; picture-in-picture" allowfullscreen frameborder="0" id="movieFrame" loading="lazy" referrerpolicy="no-referrer" title="Reprodutor de vídeo"></iframe>
+</div>
+</div>
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script defer src="js/app.js"></script><script defer src="js/pwa-install.js"></script>
+</body>
+</html>
